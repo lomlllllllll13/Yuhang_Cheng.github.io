@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yuhang Cheng (yuhang-cheng) · GitHub-style CV</title>
+<style>
+  :root {
+    --bg: #0d1117;
+    --card: #161b22;
+    --border: #30363d;
+    --text: #c9d1d9;
+    --muted: #8b949e;
+    --link: #58a6ff;
+    --green: #238636;
+    --green-light: #2ea043;
+    --header: #010409;
+    --badge: #1f6feb33;
+    --blue: #58a6ff;
+    --purple: #bc8cff;
+    --yellow: #d29922;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif;
+    font-size: 14px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--link); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  /* ---------- Top navbar ---------- */
+  .navbar {
+    background: var(--header);
+    border-bottom: 1px solid var(--border);
+    padding: 12px 24px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .navbar .gh-logo { color: #f0f6fc; display: flex; align-items: center; }
+  .navbar .search {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    color: var(--muted);
+    padding: 5px 12px;
+    font-size: 13px;
+    width: 280px;
+    max-width: 40vw;
+  }
+  .navbar .nav-links { display: flex; gap: 16px; font-size: 14px; font-weight: 500; }
+  .navbar .nav-links a { color: #f0f6fc; }
+  .navbar .avatar-mini {
+    margin-left: auto;
+    width: 32px; height: 32px;
+    border-radius: 6px;
+    background: linear-gradient(135deg, #1f6feb, #bc8cff);
+    color: #fff;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 600; font-size: 13px;
+    border: 1px solid var(--border);
+  }
+  @media (max-width: 720px) { .navbar .nav-links { display: none; } }
+
+  /* ---------- Layout ---------- */
+  .container {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 24px;
+    display: grid;
+    grid-template-columns: 296px 1fr;
+    gap: 24px;
+  }
+  @media (max-width: 900px) { .container { grid-template-columns: 1fr; } }
+
+  /* ---------- Sidebar profile ---------- */
+  .avatar {
+    width: 100%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #1f6feb 0%, #bc8cff 100%);
+    color: #fff;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 72px;
+    font-weight: 600;
+    border: 1px solid var(--border);
+    letter-spacing: 2px;
+  }
+  .profile h1 { font-size: 24px; font-weight: 600; color: #f0f6fc; margin-top: 12px; }
+  .profile .login { font-size: 20px; color: var(--muted); font-weight: 300; margin-bottom: 12px; }
+  .profile .bio { margin-bottom: 12px; color: var(--text); }
+  .btn {
+    display: block;
+    width: 100%;
+    text-align: center;
+    background: #21262d;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    color: var(--text);
+    padding: 5px 16px;
+    font-size: 14px;
+    font-weight: 500;
+    margin-bottom: 16px;
+    cursor: pointer;
+  }
+  .btn:hover { background: #30363d; text-decoration: none; }
+  .profile ul { list-style: none; color: var(--muted); font-size: 14px; }
+  .profile ul li { margin-bottom: 6px; display: flex; align-items: center; gap: 8px; }
+  .profile ul a { color: var(--muted); }
+  .followers { margin: 14px 0; color: var(--muted); }
+  .followers strong { color: var(--text); }
+
+  /* ---------- Tabs ---------- */
+  .tabs {
+    display: flex;
+    gap: 8px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+  }
+  .tab {
+    padding: 8px 16px;
+    color: var(--text);
+    font-size: 14px;
+    border-bottom: 2px solid transparent;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+  }
+  .tab svg { fill: var(--muted); }
+  .tab:hover { border-bottom-color: var(--border); text-decoration: none; }
+  .tab.active { border-bottom-color: #f78166; font-weight: 600; }
+  .tab .counter {
+    background: var(--border);
+    border-radius: 20px;
+    padding: 0 6px;
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  /* ---------- Cards / Repo cards ---------- */
+  .section-title {
+    font-size: 16px;
+    font-weight: 600;
+    color: #f0f6fc;
+    margin: 4px 0 12px;
+  }
+  .repo-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    margin-bottom: 28px;
+  }
+  @media (max-width: 720px) { .repo-grid { grid-template-columns: 1fr; } }
+  .repo-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .repo-card:hover { border-color: #8b949e; }
+  .repo-card .repo-name {
+    display: flex; align-items: center; gap: 8px;
+    color: var(--link);
+    font-weight: 600;
+    font-size: 14px;
+  }
+  .repo-card .repo-name svg { fill: var(--muted); flex-shrink: 0; }
+  .repo-card .visibility {
+    border: 1px solid var(--border);
+    color: var(--muted);
+    border-radius: 20px;
+    font-size: 11px;
+    padding: 0 7px;
+    font-weight: 500;
+  }
+  .repo-card .desc { color: var(--muted); font-size: 12px; flex: 1; }
+  .repo-meta { display: flex; align-items: center; gap: 14px; color: var(--muted); font-size: 12px; }
+  .lang-dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; margin-right: 4px; }
+
+  /* ---------- Contribution graph ---------- */
+  .contrib-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 16px;
+    margin-bottom: 28px;
+  }
+  .contrib-card h3 { font-size: 14px; font-weight: 600; color: #f0f6fc; margin-bottom: 4px; }
+  .contrib-card .sub { color: var(--muted); font-size: 12px; margin-bottom: 12px; }
+  .contrib-graph { display: flex; gap: 3px; overflow-x: auto; padding-bottom: 4px; }
+  .contrib-week { display: flex; flex-direction: column; gap: 3px; }
+  .contrib-day { width: 10px; height: 10px; border-radius: 2px; background: #161b22; border: 1px solid #1b1f24; }
+  .c0 { background: #161b22; }
+  .c1 { background: #0e4429; }
+  .c2 { background: #006d32; }
+  .c3 { background: #26a641; }
+  .c4 { background: #39d353; }
+  .contrib-legend { display: flex; align-items: center; gap: 3px; justify-content: flex-end; margin-top: 8px; color: var(--muted); font-size: 11px; }
+  .contrib-legend .contrib-day { width: 10px; height: 10px; }
+
+  /* ---------- README card ---------- */
+  .readme-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    margin-bottom: 28px;
+  }
+  .readme-header {
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; gap: 8px;
+    color: var(--text);
+    font-size: 14px; font-weight: 600;
+  }
+  .readme-header svg { fill: var(--muted); }
+  .readme-body { padding: 24px 32px; }
+  /* markdown-ish */
+  .readme-body h2 {
+    font-size: 20px;
+    font-weight: 600;
+    color: #f0f6fc;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 8px;
+    margin: 28px 0 16px;
+  }
+  .readme-body h2:first-child { margin-top: 0; }
+  .readme-body h3 { font-size: 16px; font-weight: 600; color: #f0f6fc; margin: 16px 0 6px; }
+  .readme-body p, .readme-body li { color: var(--text); font-size: 14px; }
+  .readme-body .sub-line { color: var(--muted); }
+  .readme-body ul, .readme-body ol { margin: 8px 0 12px 24px; }
+  .readme-body li { margin-bottom: 6px; }
+  .readme-body .em { color: var(--muted); font-style: italic; }
+  /* badges */
+  .badge {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 600;
+    border-radius: 3px;
+    padding: 1px 8px;
+    margin-right: 6px;
+    vertical-align: 1px;
+    color: #c9d1d9;
+    border: 1px solid var(--border);
+  }
+  .badge.blue { background: var(--badge); border-color: #1f6feb66; color: #79c0ff; }
+  .badge.green { background: #23863633; border-color: #2ea04366; color: #7ee787; }
+  .badge.purple { background: #8957e533; border-color: #8957e566; color: #d2a8ff; }
+  .badge.yellow { background: #bb800933; border-color: #d2992266; color: #e3b341; }
+  /* entry blocks in readme */
+  .entry { margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px dashed #21262d; }
+  .entry:last-child { border-bottom: none; margin-bottom: 0; }
+  .entry-head { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 4px 16px; }
+  .entry-head .role { font-weight: 600; color: var(--link); font-size: 14px; }
+  .entry-head .date { color: var(--muted); font-size: 12px; white-space: nowrap; }
+  .entry .org { font-size: 13px; margin: 2px 0; }
+  .entry .org strong { color: #f0f6fc; font-weight: 600; }
+  .entry .org .sup { color: var(--muted); }
+  .entry ul { margin: 6px 0 0 20px; }
+  .skills-table { width: 100%; border-collapse: collapse; margin-top: 8px; }
+  .skills-table td { border: 1px solid var(--border); padding: 8px 12px; font-size: 13px; }
+  .skills-table td:first-child { font-weight: 600; color: #f0f6fc; white-space: nowrap; background: #161b2280; }
+
+  /* footer */
+  .site-footer {
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    text-align: center;
+    padding: 24px;
+    font-size: 12px;
+  }
+  .site-footer a { color: var(--muted); }
+
+  .icon { width: 16px; height: 16px; fill: currentColor; vertical-align: -3px; }
+</style>
+</head>
+<body>
+
+<!-- ======= Navbar ======= -->
+<nav class="navbar">
+  <span class="gh-logo">
+    <svg height="30" width="30" viewBox="0 0 16 16" fill="#f0f6fc" aria-hidden="true">
+      <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/>
+    </svg>
+  </span>
+  <input class="search" type="text" placeholder="Type / to search" readonly>
+  <div class="nav-links">
+    <a href="#">Pull requests</a>
+    <a href="#">Issues</a>
+    <a href="#">Marketplace</a>
+    <a href="#">Explore</a>
+  </div>
+  <span class="avatar-mini">YC</span>
+</nav>
+
+<div class="container">
+
+  <!-- ======= Sidebar ======= -->
+  <aside class="profile">
+    <div class="avatar">YC</div>
+    <h1>Yuhang Cheng</h1>
+    <div class="login">yuhang-cheng · he/him</div>
+    <p class="bio">Undergraduate student in Clinical Medicine @ SJTU · aspiring physician-scientist in ILD &amp; bioinformatics</p>
+    <a class="btn" href="mailto:cyh0157@sjtu.edu.cn">✉ Contact me</a>
+    <div class="followers"><strong>360</strong> classmates · <strong>1</strong> publication · <strong>0</strong> coffee breaks missed</div>
+    <ul>
+      <li>📍 Shanghai, China</li>
+      <li>✉ <a href="mailto:cyh0157@sjtu.edu.cn">cyh0157@sjtu.edu.cn</a></li>
+      <li>🎓 <a href="#">Shanghai Jiao Tong University</a></li>
+      <li>🕐 UTC+8 (CST), Asia/Shanghai</li>
+    </ul>
+  </aside>
+
+  <!-- ======= Main ======= -->
+  <main>
+
+    <!-- Tabs -->
+    <div class="tabs">
+      <a class="tab active" href="#overview">
+        <svg height="16" width="16" viewBox="0 0 16 16"><path d="M0 1.75A.75.75 0 0 1 .75 1h4.253c1.227 0 2.317.59 3 1.501A3.743 3.743 0 0 1 11.006 1h4.245a.75.75 0 0 1 .75.75v10.5a.75.75 0 0 1-.75.75h-4.507a2.25 2.25 0 0 0-1.591.659l-.622-.621-.622.621a2.25 2.25 0 0 0-1.591-.659H.75A.75.75 0 0 1 0 12.25Z"/></svg>
+        Overview
+      </a>
+      <a class="tab" href="#education">
+        <svg height="16" width="16" viewBox="0 0 16 16"><path d="M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.714 1.7.75.75 0 1 1-1.072 1.05A2.495 2.495 0 0 1 2 11.5Zm10.5-1h-8a1 1 0 0 0-1 1v6.708A2.486 2.486 0 0 1 4.5 9h8ZM5 12.25a.25.25 0 0 1 .25-.25h3.5a.25.25 0 0 1 .25.25v3.25a.25.25 0 0 1-.4.2l-1.45-1.087a.249.249 0 0 0-.3 0L5.4 15.7a.25.25 0 0 1-.4-.2Z"/></svg>
+        Education <span class="counter">2</span>
+      </a>
+      <a class="tab" href="#publications">
+        <svg height="16" width="16" viewBox="0 0 16 16"><path d="M0 1.75C0 .784.784 0 1.75 0h12.5C15.216 0 16 .784 16 1.75v12.5A1.75 1.75 0 0 1 14.25 16H1.75A1.75 1.75 0 0 1 0 14.25Z"/></svg>
+        Publications <span class="counter">1</span>
+      </a>
+      <a class="tab" href="#research">
+        <svg height="16" width="16" viewBox="0 0 16 16"><path d="M11.5 7a4.499 4.499 0 1 0-8.997 0A4.499 4.499 0 0 0 11.5 7Zm-.646 5.359a6 6 0 1 1 .707-.707l3.435 3.434a.75.75 0 1 1-1.06 1.06l-3.082-3.083Z"/></svg>
+        Research <span class="counter">3</span>
+      </a>
+      <a class="tab" href="#professional">
+        <svg height="16" width="16" viewBox="0 0 16 16"><path d="M1.75 0h12.5C15.216 0 16 .784 16 1.75v12.5A1.75 1.75 0 0 1 14.25 16H1.75A1.75 1.75 0 0 1 0 14.25V1.75C0 .784.784 0 1.75 0Z"/></svg>
+        Experience <span class="counter">1</span>
+      </a>
+    </div>
+
+    <!-- Pinned repos = CV sections -->
+    <h2 class="section-title" id="overview">Pinned <span style="color: var(--muted); font-weight: 400; font-size: 12px;">CV highlights as repositories</span></h2>
+    <div class="repo-grid">
+      <div class="repo-card">
+        <div class="repo-name">
+          <svg height="16" width="16" viewBox="0 0 16 16"><path d="M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.714 1.7.75.75 0 1 1-1.072 1.05A2.495 2.495 0 0 1 2 11.5Z"/></svg>
+          <a href="#education">education</a>
+          <span class="visibility">Public</span>
+        </div>
+        <div class="desc">Bachelor of Clinical Medicine @ SJTU (QS Top 36). GPA 87.92/100, Rank 16% (59/360). Summer Research Assistant @ CUHK.</div>
+        <div class="repo-meta">
+          <span><span class="lang-dot" style="background: #3178c6;"></span>Medicine</span>
+          <span>★ 87.92</span>
+          <span>Updated 2029</span>
+        </div>
+      </div>
+      <div class="repo-card">
+        <div class="repo-name">
+          <svg height="16" width="16" viewBox="0 0 16 16"><path d="M0 1.75C0 .784.784 0 1.75 0h12.5C15.216 0 16 .784 16 1.75v12.5A1.75 1.75 0 0 1 14.25 16H1.75A1.75 1.75 0 0 1 0 14.25Zm1.75-.25a.25.25 0 0 0-.25.25v12.5c0 .138.112.25.25.25h12.5a.25.25 0 0 0 .25-.25V1.75a.25.25 0 0 0-.25-.25Z"/></svg>
+          <a href="#publications">publications</a>
+          <span class="visibility">Public</span>
+        </div>
+        <div class="desc">First-author paper: Biomarkers on Fibrotic Lung Diseases Associated with UIP — Int J Med Sci 2026;23(6):1908-1920.</div>
+        <div class="repo-meta">
+          <span><span class="lang-dot" style="background: #bc8cff;"></span>Research</span>
+          <span>★ 1st author</span>
+          <span>Updated 2026</span>
+        </div>
+      </div>
+      <div class="repo-card">
+        <div class="repo-name">
+          <svg height="16" width="16" viewBox="0 0 16 16"><path d="M11.5 7a4.499 4.499 0 1 0-8.997 0A4.499 4.499 0 0 0 11.5 7Zm-.646 5.359a6 6 0 1 1 .707-.707l3.435 3.434a.75.75 0 1 1-1.06 1.06l-3.082-3.083Z"/></svg>
+          <a href="#research">research-experience</a>
+          <span class="visibility">Public</span>
+        </div>
+        <div class="desc">Metagenomics of fermented-food microbiomes; AI multimodal models for IPF/CTD-ILD; biostatistics training with Northwestern.</div>
+        <div class="repo-meta">
+          <span><span class="lang-dot" style="background: #56d364;"></span>Bioinformatics</span>
+          <span>★ 3 projects</span>
+          <span>Ongoing</span>
+        </div>
+      </div>
+      <div class="repo-card">
+        <div class="repo-name">
+          <svg height="16" width="16" viewBox="0 0 16 16"><path d="M1.75 0h12.5C15.216 0 16 .784 16 1.75v12.5A1.75 1.75 0 0 1 14.25 16H1.75A1.75 1.75 0 0 1 0 14.25V1.75C0 .784.784 0 1.75 0Z"/></svg>
+          <a href="#professional">professional-experience</a>
+          <span class="visibility">Public</span>
+        </div>
+        <div class="desc">Part-time Assistant @ Boston Consulting Group — secondary research, clinical-trial data synthesis, market assessments.</div>
+        <div class="repo-meta">
+          <span><span class="lang-dot" style="background: #d29922;"></span>Consulting</span>
+          <span>★ BCG</span>
+          <span>Since 2025.12</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Contribution graph -->
+    <div class="contrib-card">
+      <h3>2,087 contributions in the last year</h3>
+      <div class="sub">"Contribution" = lecture hours, lab experiments, R scripts and PubMed readings</div>
+      <div class="contrib-graph" id="contribGraph"></div>
+      <div class="contrib-legend">
+        Less
+        <span class="contrib-day c0"></span><span class="contrib-day c1"></span><span class="contrib-day c2"></span><span class="contrib-day c3"></span><span class="contrib-day c4"></span>
+        More
+      </div>
+    </div>
+
+    <!-- README -->
+    <div class="readme-card">
+      <div class="readme-header">
+        <svg height="16" width="16" viewBox="0 0 16 16"><path d="M0 1.75A.75.75 0 0 1 .75 1h4.253c1.227 0 2.317.59 3 1.501A3.743 3.743 0 0 1 11.006 1h4.245a.75.75 0 0 1 .75.75v10.5a.75.75 0 0 1-.75.75h-4.507a2.25 2.25 0 0 0-1.591.659l-.622-.621-.622.621a2.25 2.25 0 0 0-1.591-.659H.75A.75.75 0 0 1 0 12.25Z"/></svg>
+        README.md — Full CV of Yuhang Cheng
+      </div>
+      <div class="readme-body">
+
+        <h2 id="education">🎓 Education</h2>
+        <div class="entry">
+          <div class="entry-head">
+            <span class="role">Bachelor of Clinical Medicine</span>
+            <span class="date">Sep 2024 — Jun 2029 (Expected)</span>
+          </div>
+          <div class="org"><strong>Shanghai Jiao Tong University</strong> <span class="sup">(QS Top 36 Best Global Universities) · Shanghai, China</span></div>
+          <p>Current Average GPA: 87.92/100 (3.74) · Rank: 16% (59/360)</p>
+        </div>
+        <div class="entry">
+          <div class="entry-head">
+            <span class="role">Summer Research Assistant</span>
+            <span class="date">Jun 2026 — Aug 2026</span>
+          </div>
+          <div class="org"><strong>The Chinese University of Hong Kong</strong> <span class="sup">— supervised by Prof. TSUI Kwok Wing Stephen</span></div>
+        </div>
+        <h3>Relevant Courses</h3>
+        <p>
+          <span class="badge green">Molecules, Cells &amp; Tissues 97</span>
+          <span class="badge green">Medical Basic Chemistry 95</span>
+          <span class="badge blue">Introduction to Calculus 94</span>
+          <span class="badge blue">Medical Statistics 92</span>
+          <span class="badge blue">Intro to Life Science Lab 91</span>
+          <span class="badge">Medical Physics 88</span>
+        </p>
+        <h3>Research Interest</h3>
+        <p>
+          <span class="badge purple">Interstitial Lung Diseases</span>
+          <span class="badge purple">Bioinformatics</span>
+          <span class="badge purple">Connective Tissue Diseases</span>
+          <span class="badge purple">Immunology</span>
+        </p>
+
+        <h2 id="publications">📚 Publications</h2>
+        <ol>
+          <li>
+            <span class="badge blue">IJMS 2026</span>
+            <strong>Cheng Y</strong>, Chang Q, Li F. Biomarkers on Fibrotic Lung Diseases Associated with Usual Interstitial Pneumonia.
+            <em>International Journal of Medical Sciences</em> 2026; 23(6):1908–1920.
+            doi:10.7150/ijms.129394 · <a href="https://www.medsci.org/v23p1908.htm">Full text ↗</a>
+          </li>
+        </ol>
+
+        <h2 id="research">🔬 Research Experience</h2>
+        <div class="entry">
+          <div class="entry-head">
+            <span class="role">Metagenomic and Functional Profiling of Fermented Food Microbiomes for Probiotic and Functional Gene Discovery</span>
+            <span class="date">Jun 2026 — Aug 2026</span>
+          </div>
+          <div class="org"><strong>School of Biomedical Sciences, The Chinese University of Hong Kong</strong> <span class="sup">— Supervisor: Prof. TSUI Kwok Wing Stephen · Summer Research Assistant, CUHK Summer Research Program for Mainland and Taiwan Students</span></div>
+          <ul>
+            <li>Conducted shotgun metagenomic sequencing (PacBio) and 16S rRNA amplicon analysis to construct high-resolution taxonomic and strain-level microbial profiles of representative fermented foods (vegetables, dairy, meat, and beans).</li>
+            <li>Identified and annotated key functional genes — bile salt hydrolase (BSH), bacteriocins, and antibiotic resistance genes — using RASTtk, GTDB-Tk, and KEGG mapping.</li>
+            <li>Assembled metagenome-assembled genomes (MAGs) of dominant species (e.g., <em>Leuconostoc</em>, <em>Lactobacillus</em>, <em>Bacillus</em>) and compared their genetic repertoires to evaluate probiotic potential and food safety.</li>
+            <li><strong>Next step:</strong> integrative transcriptomic and metabolomic analyses, and comparative studies of fermented vs. pasteurized foods, to elucidate the impact of processing on live microbial functionality and host-relevant metabolic outputs.</li>
+          </ul>
+        </div>
+        <div class="entry">
+          <div class="entry-head">
+            <span class="role">Development of AI-Based Multimodal Models for Progressive IPF and CTD-ILD with a UIP Pattern: A Retrospective Multicenter Study</span>
+            <span class="date">Jan 2025 — Present</span>
+          </div>
+          <div class="org"><strong>SJTU School of Medicine &amp; Shanghai Chest Hospital</strong> <span class="sup">— Supervisor: Prof. Feng Li · Undergraduate Researcher, SJTU Cultivation Platform for Future Cross-Disciplinary Innovative Talents</span></div>
+          <ul>
+            <li>Carrying out a multicenter study to identify serum metabolic biomarkers for differentiating IPF and CTD-ILD, using high-resolution mass spectrometry and Mendelian randomization.</li>
+            <li>Establishing longitudinal lung function decline models with group-based trajectory modeling (GBTM) and linear mixed models; assessing associations between decline trajectories and outcomes via multivariate Cox regression.</li>
+            <li>Developing and validating a multimodal machine learning diagnostic model integrating radiomics, longitudinal pulmonary function tests, clinical variables, and serum metabolites.</li>
+          </ul>
+        </div>
+        <div class="entry">
+          <div class="entry-head">
+            <span class="role">Intro to Biostatistics: Data Science Methods and Applications in Public Health and Biomedicine — International Innovative Talents Science Training Program</span>
+            <span class="date">Jan 2025 — Dec 2025</span>
+          </div>
+          <div class="org"><strong>Shanghai Jiao Tong University &amp; Northwestern University Feinberg School of Medicine</strong> <span class="sup">— Supervisor: Prof. Hui Zhang</span></div>
+          <ul>
+            <li>Exploratory data analysis and summary statistics: why (objectives), what (analysis tasks), and how (Excel and R).</li>
+            <li>Advanced topics: survival analysis, neural networks, and the design of clinical trials.</li>
+          </ul>
+        </div>
+
+        <h2 id="professional">💼 Professional Experience</h2>
+        <div class="entry">
+          <div class="entry-head">
+            <span class="role">Part-time Assistant</span>
+            <span class="date">Dec 2025 — Present</span>
+          </div>
+          <div class="org"><strong>Boston Consulting Group (BCG)</strong></div>
+          <ul>
+            <li>Conducted secondary research and synthesized clinical trial data to assess competitive landscapes and therapeutic development trends across oncology indications.</li>
+            <li>Structured and analyzed large datasets from clinical trial registries, published literature, and proprietary databases to support market opportunity assessments and pipeline prioritization.</li>
+            <li>Prepared internal deliverables (slides, Excel models, research summaries) to inform strategy discussions with senior consultants and client-facing teams.</li>
+          </ul>
+        </div>
+
+        <h2>🏆 Scholarship &amp; Awards</h2>
+        <ul>
+          <li><strong>Second-class Academic Scholarship</strong> — Shanghai Jiao Tong University <span class="em">(2026)</span></li>
+          <li><strong>International Innovative Talents Science Training Scholarship</strong> — Shanghai Jiao Tong University <span class="em">(2025)</span></li>
+          <li><strong>First Prize, 36th Chinese Chemistry Olympiad</strong> — Tianjin Province, Chinese Chemical Society <span class="em">(2022)</span></li>
+        </ul>
+
+        <h2>🛠 Skills</h2>
+        <table class="skills-table">
+          <tr><td>Data analysis &amp; visualization</td><td>R, Python, Stata, SPSS, ChemDraw, MATLAB, Prism, Excel</td></tr>
+          <tr><td>Wet lab</td><td>DNA/RNA extraction, PCR, 16S rRNA amplicon sequencing, shotgun metagenomic library preparation, comparative genomics</td></tr>
+          <tr><td>Scientific illustration</td><td>BioRender, Adobe (Illustrator, Photoshop), Figdraw, PowerPoint</td></tr>
+          <tr><td>Languages</td><td>English (IELTS 8.0), Mandarin Chinese (native)</td></tr>
+        </table>
+
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<footer class="site-footer">
+  (C) 2026 Yuhang Cheng · GitHub-style CV · <a href="#" onclick="window.print(); return false;">Print / Save as PDF</a>
+</footer>
+
+<script>
+  // Generate a GitHub-style contribution graph (52 weeks x 7 days)
+  (function () {
+    var graph = document.getElementById('contribGraph');
+    if (!graph) return;
+    var weeks = 40; // keep readable on small screens
+    var today = new Date();
+    var seed = 42;
+    function rnd() { seed = (seed * 1103515245 + 12345) % 2147483648; return seed / 2147483648; }
+    for (var w = 0; w < weeks; w++) {
+      var col = document.createElement('div');
+      col.className = 'contrib-week';
+      for (var d = 0; d < 7; d++) {
+        var cell = document.createElement('span');
+        var r = rnd();
+        var level = 0;
+        if (r > 0.82) level = 4; else if (r > 0.66) level = 3; else if (r > 0.45) level = 2; else if (r > 0.25) level = 1;
+        // Recent weeks (semester) are busier
+        if (w > weeks - 10 && level < 2 && rnd() > 0.4) level = 2;
+        cell.className = 'contrib-day c' + level;
+        col.appendChild(cell);
+      }
+      graph.appendChild(col);
+    }
+  })();
+</script>
+
+</body>
+</html>
